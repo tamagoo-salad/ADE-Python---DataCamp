@@ -1,20 +1,3 @@
-# Cleaning Bank Marketing Campaign Data
-![Piggy bank](piggy_bank.jpg)
-## Overview
-A Python data cleaning and normalization project that prepares raw bank marketing campaign data (`bank_marketing.csv`, 41,188 rows) for ingestion into a relational **PostgreSQL** database.
-The raw dataset is cleaned, type-cast, and split into three normalized CSV tables (`client.csv`, `campaign.csv`, and `economics.csv`) linked by `client_id` so future marketing campaigns can be stored and queried consistently.
----
-## Project Structure
-```text
-.
-├── bank_marketing.csv   # Raw input dataset (41,188 records, 16 columns)
-├── notebook.ipynb       # Data inspection, cleaning, splitting, and export
-├── piggy_bank.jpg       # Project banner image
-├── client.csv           # Cleaned client demographics & credit profile
-├── campaign.csv         # Cleaned campaign contact & outcome records
-├── economics.csv        # Macroeconomic indicators per client contact
-└── README.md
-```
 ---
 ## Target Schema & Cleaning Rules
 ### 1. `client.csv`
@@ -40,3 +23,23 @@ The raw dataset is cleaned, type-cast, and split into three normalized CSV table
 ### 3. `economics.csv`
 | Column | Data Type | Description | Cleaning Applied |
 | :--- | :--- | :--- | :--- |
+| `client_id` | `integer` | Client ID (Foreign Key) | Retained as integer |
+| `cons_price_idx` | `float` | Consumer price index (monthly) | Retained as float |
+| `euribor_three_months` | `float` | 3-month Euribor rate (daily) | Retained as float |
+---
+## Tech Stack
+- **Python 3**
+- **pandas** — DataFrame manipulation, string cleaning, datetime parsing, CSV export
+- **NumPy** — Missing value representation (`np.NaN`)
+- **Jupyter Notebook** — Interactive execution and inspection
+---
+## How to Run
+1. Ensure Python 3, `pandas`, and `numpy` are installed:
+   ```bash
+   pip install pandas numpy jupyter
+   ```
+2. Open and run all cells in `notebook.ipynb`:
+   ```bash
+   jupyter notebook notebook.ipynb
+   ```
+3. Verify that `client.csv`, `campaign.csv`, and `economics.csv` are generated in the project root with the expected row counts (41,188 rows each) and data types.
