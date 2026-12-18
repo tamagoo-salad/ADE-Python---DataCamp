@@ -1,6 +1,7 @@
 ---
 ## Target Schema & Cleaning Rules
 ### 1. `client.csv`
+
 | Column | Data Type | Description | Cleaning Applied |
 | :--- | :--- | :--- | :--- |
 | `client_id` | `integer` | Client ID (Primary Key) | Retained as integer |
@@ -10,7 +11,9 @@
 | `education` | `object` | Education level | Replaced `"."` with `"_"` and `"unknown"` with `NaN` |
 | `credit_default` | `bool` | Whether credit is in default | Mapped `"yes"` to `1`, others to `0`, cast to `bool` |
 | `mortgage` | `bool` | Whether client has a housing loan | Mapped `"yes"` to `1`, others to `0`, cast to `bool` |
+
 ### 2. `campaign.csv`
+
 | Column | Data Type | Description | Cleaning Applied |
 | :--- | :--- | :--- | :--- |
 | `client_id` | `integer` | Client ID (Foreign Key) | Retained as integer |
@@ -20,7 +23,9 @@
 | `previous_outcome` | `bool` | Outcome of previous campaign | Mapped `"success"` to `1`, others to `0`, cast to `bool` |
 | `campaign_outcome` | `bool` | Outcome of current campaign | Mapped `"yes"` to `1`, others to `0`, cast to `bool` |
 | `last_contact_date` | `datetime` | Last date client was contacted | Combined `2022`, `month`, and `day` into `YYYY-MM-DD` |
+
 ### 3. `economics.csv`
+
 | Column | Data Type | Description | Cleaning Applied |
 | :--- | :--- | :--- | :--- |
 | `client_id` | `integer` | Client ID (Foreign Key) | Retained as integer |
